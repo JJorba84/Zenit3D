@@ -1,0 +1,10 @@
+{
+  "description": "Presenta servicios avanzados de topografía, fotogrametría con UAV, escaneo láser BIM y fotografía con drones para empresas y profesionales.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
