@@ -7706,3 +7706,37 @@ body {
 .post-body ul { list-style: disc; }
 .post-body ol { list-style: decimal; }
 .post-body li::marker { color: #3a9bd5; }
+
+/* ───── Banner de cookies ───── */
+.cookie-banner { background: rgba(248, 246, 242, .97); border: 1px solid rgba(79, 74, 69, .14); border-radius: 18px; bottom: 18px; box-shadow: 0 12px 40px rgba(40, 45, 50, .22); color: var(--ink); left: 18px; max-width: 440px; padding: 20px 22px; position: fixed; z-index: 200; }
+.cookie-banner h2 { font-size: 18px; margin: 0 0 8px; }
+.cookie-banner p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+.cookie-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-options { display: grid; gap: 10px; margin-top: 14px; }
+.cookie-option { align-items: flex-start; background: rgba(217, 223, 224, .55); border-radius: 12px; cursor: pointer; display: flex; font-size: 12.5px; gap: 10px; line-height: 1.5; padding: 10px 12px; }
+.cookie-option.is-locked { cursor: default; opacity: .8; }
+.cookie-option input { accent-color: #3a9bd5; margin-top: 3px; }
+.cookie-option strong { display: block; font-size: 13px; }
+.cookie-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.cookie-btn { background: transparent; border: 1px solid rgba(79, 74, 69, .35); border-radius: 999px; color: var(--ink); cursor: pointer; font: inherit; font-size: 13px; padding: 9px 16px; }
+.cookie-btn:hover { background: rgba(79, 74, 69, .08); }
+.cookie-btn.is-primary { background: #3a9bd5; border-color: #3a9bd5; color: #fff; margin-left: auto; }
+.cookie-btn.is-primary:hover { background: #2f88bf; }
+@media (max-width: 560px) { .cookie-banner { bottom: 10px; left: 10px; right: 10px; max-width: none; } .cookie-btn.is-primary { margin-left: 0; } }
+
+/* Pie: botón «Configurar cookies» con aspecto de enlace */
+.footer-bottom nav button { background: none; border: 0; color: #fff; cursor: pointer; font: inherit; font-size: 12px; padding: 0 0 0 12px; }
+.footer-bottom nav button:hover { text-decoration: underline; }
+
+/* Formulario: información básica de protección de datos */
+.form-legal { color: var(--muted); font-size: 10.5px; line-height: 1.55; margin: 14px 0 0; }
+.form-legal a, .privacy-check a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Páginas legales */
+.legal-page .post-head { padding-bottom: 8px; }
+.legal-todo { background: #f3e3a3; border-radius: 4px; padding: 0 4px; }
+.legal-table-wrap { overflow-x: auto; }
+.legal-table { border-collapse: collapse; font-size: 14px; margin: 0 0 18px; width: 100%; }
+.legal-table th, .legal-table td { border-bottom: 1px solid rgba(79, 74, 69, .2); padding: 10px 12px; text-align: left; vertical-align: top; }
+.legal-table th { font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
+.legal-inline-btn { background: none; border: 0; color: #2f88bf; cursor: pointer; font: inherit; padding: 0; text-decoration: underline; text-underline-offset: 3px; }

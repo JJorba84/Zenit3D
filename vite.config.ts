@@ -5,6 +5,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
+import { SITE, staticPages, resolveSeo, headTagsHtml, absoluteUrl, type BlogMeta } from './src/seo/seo'
 
 
 // Vite config — https://vitejs.dev/config/
@@ -22,6 +23,7 @@ export default defineConfig(({ mode }) => {
 react(),
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
+      zenit3dSeoPrerender(),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
@@ -447,6 +449,75 @@ function figmaLinkedPackageSourcemaps(): Plugin {
       })
       delete map.sourceRoot
       return { code: code.replace(sourceMappingUrl, ''), map }
+    },
+  }
+}
+
+
+/**
+ * SEO en el build: genera un HTML por ruta con title, meta, Open Graph, Twitter, canonical
+ * y JSON-LD ya dentro (los buscadores y las redes sociales no ejecutan la web), además de
+ * sitemap.xml y, si la web es indexable, robots.txt.
+ * Los artículos se leen de src/data/blog.ts (slug, category, title, metaDescription, date).
+ */
+function zenit3dSeoPrerender(): Plugin {
+  let root = process.cwd()
+  let outDir = 'dist'
+
+  const readBlogMeta = (): BlogMeta[] => {
+    const src = fs.readFileSync(path.resolve(root, 'src/data/blog.ts'), 'utf8')
+    const re =
+      /slug: "([^"]+)",\s*category: "([^"]+)",[\s\S]*?\n\s{4}title:\s*"([^"]+)",[\s\S]*?metaDescription:\s*"([^"]+)",\s*date: "([^"]+)"/g
+    const out: BlogMeta[] = []
+    for (const m of src.matchAll(re)) {
+      out.push({ slug: m[1], category: m[2], title: m[3], description: m[4], date: m[5] })
+    }
+    return out
+  }
+
+  return {
+    name: 'zenit3d-seo-prerender',
+    apply: 'build',
+    configResolved(config) {
+      root = config.root
+      outDir = path.resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      const indexPath = path.join(outDir, 'index.html')
+      if (!fs.existsSync(indexPath)) return
+      const base = fs
+        .readFileSync(indexPath, 'utf8')
+        .replace(/<title>[\s\S]*?<\/title>\s*/g, '')
+        .replace(/<meta name="description"[^>]*>\s*/g, '')
+        .replace(/<meta property="og:[^>]*>\s*/g, '')
+
+      const blog = readBlogMeta()
+      if (blog.length === 0) throw new Error('SEO: no se han podido leer los artículos de src/data/blog.ts')
+      const paths = [...Object.keys(staticPages), ...blog.map((b) => `/blog/${b.slug}`)]
+
+      for (const p of paths) {
+        const html = base.replace('</head>', `  ${headTagsHtml(resolveSeo(p, blog))}\n  </head>`)
+        const file = p === '/' ? indexPath : path.join(outDir, p, 'index.html')
+        fs.mkdirSync(path.dirname(file), { recursive: true })
+        fs.writeFileSync(file, html)
+      }
+
+      const today = new Date().toISOString().slice(0, 10)
+      const urls = paths.map((p) => {
+        const post = blog.find((b) => `/blog/${b.slug}` === p)
+        const priority = p === '/' ? '1.0' : p.startsWith('/servicios') ? '0.9' : p.startsWith('/blog') ? '0.7' : p === '/sobre-nosotros' ? '0.6' : '0.3'
+        return `  <url><loc>${absoluteUrl(p)}</loc><lastmod>${post?.date ?? today}</lastmod><priority>${priority}</priority></url>`
+      })
+      fs.writeFileSync(
+        path.join(outDir, 'sitemap.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
+      )
+
+      // robots.txt: solo si la web es indexable (si no, ya lo genera el plugin de configuración)
+      const robots = path.join(outDir, 'robots.txt')
+      if (!fs.existsSync(robots)) {
+        fs.writeFileSync(robots, `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`)
+      }
     },
   }
 }

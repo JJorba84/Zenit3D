@@ -8,21 +8,8 @@ export default function BlogPostPage() {
   const post = slug ? getPost(slug) : undefined;
 
   useEffect(() => {
-    if (!post) return;
-    const prevTitle = document.title;
-    document.title = `${post.title} | Zenit3D`;
-    let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "description";
-      document.head.appendChild(meta);
-    }
-    meta.content = post.metaDescription;
     window.scrollTo(0, 0);
-    return () => {
-      document.title = prevTitle;
-    };
-  }, [post]);
+  }, [slug]);
 
   if (!post) return <Navigate to="/blog" replace />;
 

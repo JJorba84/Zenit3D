@@ -1,6 +1,8 @@
 import ArrowIcon from "../components/ArrowIcon";
 import ContactLink from "../components/ContactLink";
 import HomeContactSection from "../components/HomeContactSection";
+import CookieBanner, { openCookieSettings } from "../components/CookieBanner";
+import Seo from "../seo/Seo";
 import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation } from "react-router";
 import zenitLogoBlack from "../assets/brand/zenit3d-black.png";
@@ -102,6 +104,7 @@ export default function SiteLayout() {
 
       {!overlayHeader && <div className="header-spacer" aria-hidden="true" />}
 
+      <Seo />
       <Outlet />
 
       <HomeContactSection />
@@ -181,9 +184,12 @@ export default function SiteLayout() {
 
         <div className="footer-bottom">
           <nav aria-label="Legal">
-            <a href="#">Política de privacidad</a>
-            <a href="#">Política de cookies</a>
-            <a href="#">Aviso legal</a>
+            <Link to="/politica-de-privacidad">Política de privacidad</Link>
+            <Link to="/politica-de-cookies">Política de cookies</Link>
+            <Link to="/aviso-legal">Aviso legal</Link>
+            <button type="button" onClick={openCookieSettings}>
+              Configurar cookies
+            </button>
           </nav>
           <p>© {new Date().getFullYear()} ZENIT3D</p>
           <ContactLink className="footer-cta">
@@ -192,6 +198,8 @@ export default function SiteLayout() {
           </ContactLink>
         </div>
       </footer>
+
+      <CookieBanner />
     </div>
   );
 }

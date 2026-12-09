@@ -1,5 +1,6 @@
 import ArrowIcon from "./ArrowIcon";
 import type { FormEvent } from "react";
+import { Link } from "react-router";
 
 export default function HomeContactSection() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -56,13 +57,23 @@ export default function HomeContactSection() {
           <div className="compact-submit">
             <label className="privacy-check">
               <input type="checkbox" required />
-              <span>Acepto el tratamiento de mis datos. *</span>
+              <span>
+                He leído y acepto la <Link to="/politica-de-privacidad">política de privacidad</Link>. *
+              </span>
             </label>
             <button className="button button-primary" type="submit">
               Enviar
               <ArrowIcon />
             </button>
           </div>
+          <p className="form-legal">
+            <strong>Información básica sobre protección de datos.</strong> Responsable: Zenit3D.
+            Finalidad: atender tu consulta o solicitud de presupuesto. Base jurídica: tu
+            consentimiento. Destinatarios: no se ceden datos salvo obligación legal. Derechos:
+            acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a
+            info@zenit3d.com. Más información en la{" "}
+            <Link to="/politica-de-privacidad">política de privacidad</Link>.
+          </p>
         </form>
       </div>
     </section>
