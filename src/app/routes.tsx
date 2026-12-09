@@ -5,6 +5,7 @@ import SiteLayout from "./SiteLayout";
 import HomePage from "../pages/HomePage";
 import AboutPage from "../pages/AboutPage";
 import BlogPage from "../pages/BlogPage";
+import NotFoundPage from "../pages/NotFoundPage";
 import BlogPostPage from "../pages/BlogPostPage";
 import { PrivacyPage, CookiesPage, LegalNoticePage } from "../pages/LegalPages";
 import ServiceHubPage from "../pages/ServiceHubPage";
@@ -19,6 +20,7 @@ export const router = createBrowserRouter([
   {
     path: "/",
     Component: SiteLayout,
+    ErrorBoundary: NotFoundPage,
     children: [
       { index: true, Component: HomePage },
       { path: "servicios", element: <Navigate to="/#servicios" replace /> },
@@ -45,6 +47,7 @@ export const router = createBrowserRouter([
         path: "servicios/video-fotografia-drone",
         element: <VideoFotografiaPage service={serviceHubs.video} />,
       },
+      { path: "*", Component: NotFoundPage },
     ],
   },
 ]);
