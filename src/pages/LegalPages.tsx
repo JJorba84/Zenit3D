@@ -30,7 +30,7 @@ const Titular = () => (
       <strong>NIF:</strong> 50754261T
     </li>
     <li>
-      <strong>Dirección:</strong> P.º de San Francisco de Sales, 1, 28003 Madrid
+      <strong>Dirección del establecimiento:</strong> P.º de San Francisco de Sales, 1, 28003 Madrid
     </li>
     <li>
       <strong>Correo electrónico:</strong> <a href="mailto:info@zenit3d.com">info@zenit3d.com</a>
