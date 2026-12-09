@@ -3,7 +3,7 @@
   "language": "es",
   "description": "Presenta servicios avanzados de topografía, fotogrametría con UAV, escaneo láser BIM y fotografía con drones para empresas y profesionales.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,
