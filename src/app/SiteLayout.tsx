@@ -126,7 +126,7 @@ export default function SiteLayout() {
             <p>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
               <span>
-                P.º de San Francisco de Sales, 1, 3.º C
+                P.º de San Francisco de Sales, 1
                 <br />
                 28003 Madrid
               </span>
