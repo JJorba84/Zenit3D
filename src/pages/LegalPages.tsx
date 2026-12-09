@@ -4,11 +4,6 @@ import { openCookieSettings } from "../components/CookieBanner";
 
 const UPDATED = "9 de diciembre de 2026";
 
-/** Dato pendiente de completar por el titular antes de publicar. */
-const Todo = ({ children }: { children: ReactNode }) => (
-  <mark className="legal-todo">[{children}]</mark>
-);
-
 function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
   return (
     <main className="post-page legal-page">
@@ -29,13 +24,13 @@ function LegalLayout({ title, children }: { title: string; children: ReactNode }
 const Titular = () => (
   <ul>
     <li>
-      <strong>Titular:</strong> <Todo>nombre y apellidos o razón social</Todo>
+      <strong>Titular:</strong> José Jorba García-Puente (nombre comercial: Zenit3D)
     </li>
     <li>
-      <strong>NIF/CIF:</strong> <Todo>NIF o CIF</Todo>
+      <strong>NIF:</strong> 50754261T
     </li>
     <li>
-      <strong>Domicilio:</strong> P.º de San Francisco de Sales, 1, 28003 Madrid
+      <strong>Dirección:</strong> P.º de San Francisco de Sales, 1, 28003 Madrid
     </li>
     <li>
       <strong>Correo electrónico:</strong> <a href="mailto:info@zenit3d.com">info@zenit3d.com</a>
@@ -285,10 +280,6 @@ export function LegalNoticePage() {
 
       <h2>1. Titular del sitio web</h2>
       <Titular />
-      <p>
-        <strong>Inscripción registral</strong> (si procede):{" "}
-        <Todo>datos del Registro Mercantil</Todo>
-      </p>
 
       <h2>2. Objeto</h2>
       <p>

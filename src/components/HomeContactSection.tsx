@@ -67,7 +67,7 @@ export default function HomeContactSection() {
             </button>
           </div>
           <p className="form-legal">
-            <strong>Información básica sobre protección de datos.</strong> Responsable: Zenit3D.
+            <strong>Información básica sobre protección de datos.</strong> Responsable: José Jorba García-Puente (Zenit3D).
             Finalidad: atender tu consulta o solicitud de presupuesto. Base jurídica: tu
             consentimiento. Destinatarios: no se ceden datos salvo obligación legal. Derechos:
             acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a
