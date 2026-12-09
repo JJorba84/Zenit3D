@@ -4,7 +4,11 @@ import { posts, formatDate } from "../data/blog";
 
 export default function BlogPage() {
   useEffect(() => {
-    document.title = "Blog | Zenit3D – Topografía con drones y láser escáner";
+    const prev = document.title;
+    document.title = "Blog | Zenit3D";
+    return () => {
+      document.title = prev;
+    };
   }, []);
   return (
     <main className="blog-page">

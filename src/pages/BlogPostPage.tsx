@@ -9,6 +9,7 @@ export default function BlogPostPage() {
 
   useEffect(() => {
     if (!post) return;
+    const prevTitle = document.title;
     document.title = `${post.title} | Zenit3D`;
     let meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     if (!meta) {
@@ -18,6 +19,9 @@ export default function BlogPostPage() {
     }
     meta.content = post.metaDescription;
     window.scrollTo(0, 0);
+    return () => {
+      document.title = prevTitle;
+    };
   }, [post]);
 
   if (!post) return <Navigate to="/blog" replace />;
