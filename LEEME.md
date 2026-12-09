@@ -18,16 +18,13 @@
 - Páginas por hacer: Láser Escáner + BIM, Catastro y Registro, Vídeo + Fotografía Drone.
 - El router usa `createBrowserRouter`: el servidor debe redirigir todas las rutas a `index.html`.
 
-## Despliegue (GitHub + Cloudflare Pages)
+## Despliegue (GitHub + Cloudflare)
 
-1. Subir este proyecto a un repositorio de GitHub (rama `main`).
-2. En Cloudflare: Workers & Pages → Create → Pages → Connect to Git → elegir el repositorio.
-3. Ajustes de build:
-   - Framework preset: Vite (o ninguno)
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Variable de entorno: `NODE_VERSION` = `22`
-4. `public/_redirects` hace que las rutas (`/blog/...`, `/servicios/...`) funcionen al recargar la página.
-5. Dominio propio: Pages → Custom domains → añadir zenit3d.com.
+El repositorio está listo para Cloudflare Workers (Workers Builds), con `wrangler.jsonc` incluido:
 
-Cada `git push` a `main` publica automáticamente.
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Variable de entorno: `NODE_VERSION` = `22`
+
+`wrangler.jsonc` publica la carpeta `dist` y redirige las rutas (`/blog/...`, `/servicios/...`) a la web, así que recargar una página no da 404.
+Cada `git push` a `main` publica automáticamente. Dominio propio: Settings → Domains & Routes.
