@@ -31,7 +31,8 @@ export default function SiteLayout() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const overlayHeader = overlayHeaderPaths.has(location.pathname);
+  const cleanPath = location.pathname.length > 1 ? location.pathname.replace(/\/+$/, "") : location.pathname;
+  const overlayHeader = overlayHeaderPaths.has(cleanPath);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
