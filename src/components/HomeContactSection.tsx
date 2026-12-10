@@ -1,21 +1,44 @@
 import ArrowIcon from "./ArrowIcon";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Link } from "react-router";
 
 export default function HomeContactSection() {
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [mailto, setMailto] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent("Consulta web Zenit3D");
-    const body = encodeURIComponent(
-      [
-        `Nombre: ${String(data.get("name") || "")}`,
-        `Email: ${String(data.get("email") || "")}`,
-        "",
-        String(data.get("message") || ""),
-      ].join("\n"),
-    );
-    window.location.href = `mailto:info@zenit3d.com?subject=${subject}&body=${body}`;
+    if (status === "sending") return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const field = (key: string) => String(data.get(key) || "");
+
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/contacto", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: field("name"),
+          email: field("email"),
+          message: field("message"),
+          web: field("web"),
+          privacy: data.get("privacy") === "on",
+        }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.ok) throw new Error("send");
+      form.reset();
+      setStatus("sent");
+    } catch {
+      // Si el envío falla, se ofrece mandarlo desde el correo del visitante
+      const body = `Nombre: ${field("name")}\nEmail: ${field("email")}\n\n${field("message")}`;
+      const href = `mailto:info@zenit3d.com?subject=${encodeURIComponent("Consulta web Zenit3D")}&body=${encodeURIComponent(body)}`;
+      setMailto(href);
+      setStatus("error");
+      window.location.href = href;
+    }
   };
 
   return (
@@ -37,7 +60,7 @@ export default function HomeContactSection() {
           <div className="form-grid compact-form-grid">
             <label>
               <span>Nombre *</span>
-              <input name="name" type="text" autoComplete="name" required placeholder="Tu nombre" />
+              <input name="name" type="text" autoComplete="name" required maxLength={100} placeholder="Tu nombre" />
             </label>
             <label>
               <span>Email *</span>
@@ -46,25 +69,44 @@ export default function HomeContactSection() {
                 type="email"
                 autoComplete="email"
                 required
+                maxLength={200}
                 placeholder="nombre@empresa.com"
               />
             </label>
             <label className="form-wide">
               <span>Mensaje *</span>
-              <textarea name="message" required rows={3} placeholder="¿En qué podemos ayudarte?" />
+              <textarea name="message" required maxLength={5000} rows={3} placeholder="¿En qué podemos ayudarte?" />
             </label>
+          </div>
+          <div className="form-trap" aria-hidden="true">
+            <input name="web" type="text" tabIndex={-1} autoComplete="off" />
           </div>
           <div className="compact-submit">
             <label className="privacy-check">
-              <input type="checkbox" required />
+              <input name="privacy" type="checkbox" required />
               <span>
                 He leído y acepto la <Link to="/politica-de-privacidad">política de privacidad</Link>. *
               </span>
             </label>
-            <button className="button button-primary" type="submit">
-              Enviar
+            <button className="button button-primary" type="submit" disabled={status === "sending"}>
+              {status === "sending" ? "Enviando…" : "Enviar"}
               <ArrowIcon />
             </button>
+          </div>
+          <div className="form-status" role="status" aria-live="polite">
+            {status === "sent" && (
+              <p>
+                <strong>Mensaje enviado.</strong> Gracias por escribirnos; te responderemos lo antes
+                posible.
+              </p>
+            )}
+            {status === "error" && (
+              <p className="is-error">
+                <strong>No hemos podido enviar el mensaje.</strong>{" "}
+                <a href={mailto}>Envíalo desde tu correo</a> o llámanos al{" "}
+                <a href="tel:+34644264822">644 264 822</a>.
+              </p>
+            )}
           </div>
           <p className="form-legal">
             <strong>Información básica sobre protección de datos.</strong> Responsable: José Jorba García-Puente (Zenit3D).

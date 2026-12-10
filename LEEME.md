@@ -14,7 +14,6 @@
 ## Pendiente
 - Sustituir las imágenes de muestra de Unsplash (Servicios, Sobre Nosotros, Blog, `services.ts`) por fotos propias.
 - Logos: sustituir los PNG por SVG definitivos.
-- Enlaces reales de redes sociales y formulario de contacto (ahora es solo visual; no envía nada).
 - Páginas por hacer: Láser Escáner + BIM, Catastro y Registro, Vídeo + Fotografía Drone.
 - El router usa `createBrowserRouter`: el servidor debe redirigir todas las rutas a `index.html`.
 
@@ -28,3 +27,6 @@ El repositorio está listo para Cloudflare Workers (Workers Builds), con `wrangl
 
 `wrangler.jsonc` publica la carpeta `dist` y redirige las rutas (`/blog/...`, `/servicios/...`) a la web, así que recargar una página no da 404.
 Cada `git push` a `main` publica automáticamente. Dominio propio: Settings → Domains & Routes.
+
+## Formulario de contacto
+`worker/index.js` recibe el formulario (`/api/contacto`) y lo envía a info@zenit3d.com con Cloudflare Email Service, desde `formulario@web.zenit3d.com`. info@zenit3d.com tiene que estar verificada como dirección de destino en Cloudflare.

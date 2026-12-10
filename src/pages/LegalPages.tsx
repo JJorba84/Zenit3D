@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { openCookieSettings } from "../components/CookieBanner";
 
-const UPDATED = "9 de diciembre de 2026";
+const UPDATED = "10 de diciembre de 2026";
 
 function LegalLayout({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -62,9 +62,9 @@ export function PrivacyPage() {
         datos que nos proporciones en esa comunicación.
       </p>
       <p>
-        El formulario de contacto de la web prepara un mensaje de correo dirigido a{" "}
-        <strong>info@zenit3d.com</strong> en tu propio programa de correo; la web no almacena esos
-        datos en sus servidores. Los recibimos cuando tú envías el mensaje.
+        El formulario de contacto nos envía tu mensaje por correo electrónico a{" "}
+        <strong>info@zenit3d.com</strong>; la web no guarda una copia. Para evitar abusos, al
+        enviarlo se comprueba de forma automática la dirección IP desde la que se envía.
       </p>
 
       <h2>3. Para qué los usamos</h2>
@@ -101,7 +101,7 @@ export function PrivacyPage() {
       </p>
       <ul>
         <li>
-          <strong>Cloudflare</strong>: alojamiento y distribución de la web.
+          <strong>Cloudflare</strong>: alojamiento y distribución de la web, y envío de los mensajes del formulario.
         </li>
         <li>
           <strong>Hostinger</strong>: servicio de correo electrónico del dominio.

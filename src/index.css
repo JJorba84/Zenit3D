@@ -7740,3 +7740,10 @@ body {
 .legal-table th, .legal-table td { border-bottom: 1px solid rgba(79, 74, 69, .2); padding: 10px 12px; text-align: left; vertical-align: top; }
 .legal-table th { font-family: "DM Mono", monospace; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; }
 .legal-inline-btn { background: none; border: 0; color: #2f88bf; cursor: pointer; font: inherit; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Formulario: estado del envío y campo trampa antispam */
+.form-status p { background: rgba(92, 122, 84, 0.14); border-radius: 12px; color: var(--ink); font-size: 14px; line-height: 1.5; margin: 18px 0 0; padding: 14px 18px; }
+.form-status p.is-error { background: rgba(165, 60, 40, 0.12); }
+.form-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.form-trap { height: 0; overflow: hidden; position: absolute; left: -9999px; }
+.compact-submit .button:disabled { cursor: wait; opacity: 0.6; }
