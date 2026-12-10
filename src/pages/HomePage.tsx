@@ -103,7 +103,6 @@ export default function HomePage() {
   return (
     <main>
       <section className="hero" id="inicio">
-        <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy">
           <div className="hero-text">
             <h1>
