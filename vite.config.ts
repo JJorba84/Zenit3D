@@ -490,6 +490,7 @@ function zenit3dSeoPrerender(): Plugin {
         .replace(/<title>[\s\S]*?<\/title>\s*/g, '')
         .replace(/<meta name="description"[^>]*>\s*/g, '')
         .replace(/<meta property="og:[^>]*>\s*/g, '')
+        .replace('</head>', '  <link rel="icon" href="/favicon.ico" sizes="48x48" />\n    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />\n    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />\n  </head>')
 
       const blog = readBlogMeta()
       if (blog.length === 0) throw new Error('SEO: no se han podido leer los artículos de src/data/blog.ts')
