@@ -154,11 +154,6 @@ export default function SiteLayout() {
           </div>
         </div>
 
-        <p className="footer-area">
-          Con base en Madrid, trabajamos en toda España, sobre todo en la Comunidad de Madrid,
-          Segovia, Ávila, Guadalajara, Toledo, Valladolid, Salamanca y Soria.
-        </p>
-
         <div className="footer-social" aria-label="Redes sociales">
           <div>
             <a

@@ -53,7 +53,10 @@ export default function HomeContactSection() {
         <aside className="compact-contact-details">
           <p>¿Empezamos?</p>
           <a href="mailto:info@zenit3d.com">info@zenit3d.com</a>
-          <span>Respuesta personalizada para cada proyecto.</span>
+          <span>
+            Con base en Madrid, trabajamos en toda España, sobre todo en la Comunidad de Madrid,
+            Segovia, Ávila, Guadalajara, Toledo, Valladolid, Salamanca y Soria.
+          </span>
         </aside>
 
         <form className="contact-form home-contact-form" onSubmit={handleSubmit}>

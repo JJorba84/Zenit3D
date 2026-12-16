@@ -40,11 +40,6 @@ export const SITE = {
     "Salamanca",
     "Soria",
   ],
-  // Horario de atención: el mismo que en la ficha de Google Business Profile
-  hours: [
-    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
-    { days: ["Saturday"], opens: "09:00", closes: "15:00" },
-  ],
   // Descripción general de la empresa (JSON-LD)
   about:
     "Zenit3D es un estudio de topografía avanzada en Madrid: topografía con drones, láser escáner 3D, catastro y registro, y vídeo y fotografía aérea.",
@@ -226,12 +221,6 @@ export function buildJsonLd(r: ResolvedSeo): object {
     },
     sameAs: [...SITE.sameAs],
     areaServed: areaServed(),
-    openingHoursSpecification: SITE.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [...h.days],
-      opens: h.opens,
-      closes: h.closes,
-    })),
   };
 
   const website = {

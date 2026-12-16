@@ -7747,7 +7747,3 @@ body {
 .form-status a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .form-trap { height: 0; overflow: hidden; position: absolute; left: -9999px; }
 .compact-submit .button:disabled { cursor: wait; opacity: 0.6; }
-
-/* Pie: dónde trabajamos */
-.footer-area { color: #fff; font-size: 12px; line-height: 1.6; margin: 18px auto 0; max-width: 640px; padding: 0 20px; text-align: center; }
-.site-footer .footer-area { font-family: inherit; font-size: 13px; letter-spacing: 0; text-transform: none; }
