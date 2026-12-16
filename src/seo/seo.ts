@@ -29,6 +29,22 @@ export const SITE = {
     "https://www.linkedin.com/company/zenit3d/",
     "https://www.youtube.com/@josejorbagarcia-puente5229",
   ],
+  // Zonas de servicio: las mismas que en la ficha de Google Business Profile
+  areaServed: [
+    "Comunidad de Madrid",
+    "Segovia",
+    "Ávila",
+    "Guadalajara",
+    "Toledo",
+    "Valladolid",
+    "Salamanca",
+    "Soria",
+  ],
+  // Horario de atención: el mismo que en la ficha de Google Business Profile
+  hours: [
+    { days: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" },
+    { days: ["Saturday"], opens: "09:00", closes: "15:00" },
+  ],
   // Descripción general de la empresa (JSON-LD)
   about:
     "Zenit3D es un estudio de topografía avanzada en Madrid: topografía con drones, láser escáner 3D, catastro y registro, y vídeo y fotografía aérea.",
@@ -57,14 +73,14 @@ export type BlogMeta = {
 export const staticPages: Record<string, PageSeo> = {
   "/": {
     kind: "home",
-    title: "Zenit3D | Topografía Avanzada",
+    title: "Zenit3D | Topografía Avanzada en Madrid",
     description:
       "Topografía avanzada en Madrid: drones, láser escáner 3D, catastro y registro, y vídeo aéreo. Datos precisos para cada proyecto.",
   },
   "/sobre-nosotros": {
     kind: "about",
     crumb: "Sobre nosotros",
-    title: "Sobre nosotros | Zenit3D",
+    title: "Sobre nosotros | Zenit3D Madrid",
     description:
       "Conoce Zenit3D: más de 10 años de experiencia en proyectos de topografía, captura de realidad y fotogrametría con drones.",
   },
@@ -79,7 +95,7 @@ export const staticPages: Record<string, PageSeo> = {
     kind: "service",
     crumb: "Topografía Drone",
     serviceType: "Topografía con drones y fotogrametría",
-    title: "Topografía con drones y fotogrametría UAV | Zenit3D",
+    title: "Topografía con drones en Madrid | Zenit3D",
     description:
       "Topografía aérea de alta resolución: ortofotos, nubes de puntos, curvas de nivel y cálculo de volúmenes con precisión centimétrica.",
   },
@@ -87,7 +103,7 @@ export const staticPages: Record<string, PageSeo> = {
     kind: "service",
     crumb: "Láser Escáner",
     serviceType: "Escaneado láser 3D",
-    title: "Láser escáner 3D y modelos BIM As-Built | Zenit3D",
+    title: "Láser escáner 3D y BIM en Madrid | Zenit3D",
     description:
       "Captura milimétrica con láser escáner: nubes de puntos, modelos BIM y planos para arquitectura, patrimonio, industria y minería.",
   },
@@ -95,7 +111,7 @@ export const staticPages: Record<string, PageSeo> = {
     kind: "service",
     crumb: "Catastro y Registro",
     serviceType: "Topografía para Catastro y Registro de la Propiedad",
-    title: "Topografía para Catastro y Registro de la Propiedad | Zenit3D",
+    title: "Topografía para Catastro y Registro en Madrid | Zenit3D",
     description:
       "Estudio preciso del terreno: levantamientos, linderos y representación gráfica georreferenciada de fincas para Catastro y Registro.",
   },
@@ -103,7 +119,7 @@ export const staticPages: Record<string, PageSeo> = {
     kind: "service",
     crumb: "Vídeo y Fotografía Aérea",
     serviceType: "Vídeo y fotografía aérea con drones",
-    title: "Vídeo y fotografía aérea con drones | Zenit3D",
+    title: "Vídeo y fotografía aérea con drones en Madrid | Zenit3D",
     description:
       "Servicio audiovisual aéreo para reportajes, avances de obra, inspecciones y patrimonio.",
   },
@@ -177,6 +193,13 @@ export function resolveSeo(rawPath: string, blog: BlogMeta[]): ResolvedSeo {
 
 /* ───────────── JSON-LD (schema.org) ───────────── */
 
+const areaServed = () =>
+  SITE.areaServed.map((name) => ({
+    "@type": "AdministrativeArea",
+    name,
+    containedInPlace: { "@type": "Country", name: "España" },
+  }));
+
 export function buildJsonLd(r: ResolvedSeo): object {
   const orgId = `${SITE.url}/#organization`;
   const siteId = `${SITE.url}/#website`;
@@ -202,6 +225,13 @@ export function buildJsonLd(r: ResolvedSeo): object {
       addressCountry: SITE.address.country,
     },
     sameAs: [...SITE.sameAs],
+    areaServed: areaServed(),
+    openingHoursSpecification: SITE.hours.map((h) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [...h.days],
+      opens: h.opens,
+      closes: h.closes,
+    })),
   };
 
   const website = {
@@ -259,7 +289,7 @@ export function buildJsonLd(r: ResolvedSeo): object {
       description: r.description,
       url: r.url,
       provider: { "@id": orgId },
-      areaServed: { "@type": "Country", name: "España" },
+      areaServed: areaServed(),
     });
   }
 
